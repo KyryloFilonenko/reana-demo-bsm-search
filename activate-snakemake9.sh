@@ -13,11 +13,16 @@ LCG_VIEW=/cvmfs/sft.cern.ch/lcg/views/LCG_110/x86_64-el9-gcc13-opt/setup.sh
 # HTCondor-level transfer.
 VENV=$HOME/venvs/snakemake9
 
-# Every tool in this stack (pixi/rattler, and Snakemake's own runtime/source
-# cache) defaults to $HOME/.cache, which is AFS and chronically out of
-# quota. Redirect once, here, instead of chasing each tool's own cache dir
-# as it turns up.
-export XDG_CACHE_HOME=/eos/home-k/kfilonen/.cache
+# CERN's EOS home layout is /eos/home-<first letter of username>/<username>;
+# unlike AFS, it isn't exposed as $HOME on lxplus, so derive it once here.
+# profiles/lxbatch/profile.v9+.yaml also reads this (Snakemake profiles
+# expand $VAR references in their values). Override by exporting EOS_HOME
+# yourself before sourcing this script, if your layout differs.
+export EOS_HOME="${EOS_HOME:-/eos/home-${USER:0:1}/$USER}"
+
+# Snakemake's own runtime/source cache defaults to $HOME/.cache, which is
+# AFS and chronically out of quota.
+export XDG_CACHE_HOME="$EOS_HOME/.cache"
 mkdir -p "$XDG_CACHE_HOME"
 
 if [ ! -f "$LCG_VIEW" ]; then

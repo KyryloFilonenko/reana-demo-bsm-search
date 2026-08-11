@@ -15,7 +15,7 @@ chmod +x "$jobscript"
 submitfile=$(mktemp --suffix=.sub)
 trap 'rm -f "$submitfile"' EXIT
 
-cat > "$submitfile" <<EOF
+cat >"$submitfile" <<EOF
 universe    = vanilla
 executable  = ${jobscript}
 output      = logs/condor/\$(Cluster).\$(Process).out

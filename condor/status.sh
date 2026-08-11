@@ -28,21 +28,21 @@ if [ -z "$status" ]; then
 fi
 
 case "$status" in
-    1|2|6)
-        # Idle, running, or transferring output: still going.
-        echo running
-        ;;
-    4)
-        # Completed, but condor_q hasn't aged it out yet; check how it exited.
-        exit_code=$(condor_q "$jobid" -af ExitCode 2>/dev/null)
-        if [ "$exit_code" == "0" ]; then
-            echo success
-        else
-            echo failed
-        fi
-        ;;
-    *)
-        # 3 = removed, 5 = held, anything else unexpected: treat as failed.
+1 | 2 | 6)
+    # Idle, running, or transferring output: still going.
+    echo running
+    ;;
+4)
+    # Completed, but condor_q hasn't aged it out yet; check how it exited.
+    exit_code=$(condor_q "$jobid" -af ExitCode 2>/dev/null)
+    if [ "$exit_code" == "0" ]; then
+        echo success
+    else
         echo failed
-        ;;
+    fi
+    ;;
+*)
+    # 3 = removed, 5 = held, anything else unexpected: treat as failed.
+    echo failed
+    ;;
 esac
