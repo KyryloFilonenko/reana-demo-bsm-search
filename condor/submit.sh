@@ -22,7 +22,7 @@ output      = logs/condor/\$(Cluster).\$(Process).out
 error       = logs/condor/\$(Cluster).\$(Process).err
 log         = logs/condor/\$(Cluster).\$(Process).log
 getenv      = True
-+JobFlavour = "workday"
++JobFlavour = "espresso"
 should_transfer_files = IF_NEEDED
 queue
 EOF
